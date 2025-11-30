@@ -1,0 +1,647 @@
+:root {
+    --bg-color: #fff0f5;
+    --text-color: #4a4a4a;
+    --primary-color: #d81b60;
+    /* Deep Pink */
+    --secondary-color: #fce4ec;
+    --accent-color: #880e4f;
+    --card-bg: #ffffff;
+    --font-heading: 'Dancing Script', cursive;
+    --font-body: 'Montserrat', sans-serif;
+    --btn-yes-bg: #d81b60;
+    --btn-yes-text: #ffffff;
+    --btn-maybe-bg: #f8bbd0;
+    --btn-maybe-text: #880e4f;
+    --btn-no-bg: #eceff1;
+    --btn-no-text: #546e7a;
+    --shadow-soft: 0 10px 30px rgba(216, 27, 96, 0.15);
+    --shadow-card: 0 5px 15px rgba(0, 0, 0, 0.05);
+    --gold-shimmer: linear-gradient(to right, var(--accent-color) 0%, #ff4081 50%, var(--accent-color) 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Controls (Music & Secret) --- */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.btn-icon {
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+.secret-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+/* Switch Toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--primary-color);
+}
+
+input:checked+.slider:before {
+    transform: translateX(14px);
+}
+
+/* --- Main Layout --- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+section {
+    margin-bottom: 6rem;
+    opacity: 0;
+    /* For scroll reveal */
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 1;
+    /* Hero is visible by default */
+    transform: none;
+}
+
+.heart-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.proposal-text {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 1.3;
+    margin-bottom: 3rem;
+    color: var(--accent-color);
+    min-height: 3.9em;
+    position: relative;
+}
+
+/* Typewriter Effect */
+.typewriter-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: pre-wrap;
+    border-right: none;
+    /* Remove default bar */
+    position: relative;
+    animation: typing 3.5s steps(40, end);
+}
+
+.typewriter-text::after {
+    content: "❤️";
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+.shimmer {
+    background: var(--gold-shimmer);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+}
+
+/* Buttons */
+.buttons-container {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn-yes {
+    background-color: var(--btn-yes-bg);
+    color: var(--btn-yes-text);
+    font-size: 1.3rem;
+    animation: pulse-glow 2s infinite;
+}
+
+.btn-maybe {
+    background-color: var(--btn-maybe-bg);
+    color: var(--btn-maybe-text);
+}
+
+.btn-no {
+    background-color: var(--btn-no-bg);
+    color: var(--btn-no-text);
+}
+
+/* --- Timeline Section --- */
+.timeline h2,
+.reasons h2,
+.contract h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    border-left: 2px solid var(--secondary-color);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: -2.9rem;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 2;
+    animation: floatGentle 3s ease-in-out infinite;
+}
+
+.timeline-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* --- Cards Grid --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.1s ease-out;
+    /* Faster transition for tilt */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.card:hover {
+    /* Transform handled by JS for 3D tilt */
+    z-index: 10;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Contract --- */
+.contract-list {
+    list-style: none;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contract-list li {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.contract-list li::before {
+    content: "✍️";
+    position: absolute;
+    left: 0;
+    top: 2px;
+}
+
+/* --- Footer --- */
+.footer {
+    padding: 3rem 1rem;
+    text-align: center;
+    background: white;
+    margin-top: auto;
+}
+
+.btn-share {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 1rem;
+    color: #666;
+    transition: all 0.2s;
+}
+
+.btn-share:hover {
+    background: #f5f5f5;
+}
+
+/* --- Modals --- */
+.hidden {
+    display: none !important;
+}
+
+.modal,
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.modal-content,
+.overlay-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 90%;
+    width: 450px;
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay-content {
+    background: rgba(255, 255, 255, 0.98);
+    border: 3px solid var(--primary-color);
+}
+
+.success-message {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    color: var(--text-color);
+}
+
+textarea {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    resize: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* --- Background Hearts --- */
+.bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    color: rgba(216, 27, 96, 0.2);
+    animation: floatUp linear forwards;
+}
+
+/* --- Cursor Trail --- */
+.cursor-heart {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    font-size: 1.2rem;
+    z-index: 9999;
+    animation: fadeOutUp 1s ease-out forwards;
+}
+
+/* --- Stagger Delays --- */
+.stagger-1 {
+    transition-delay: 0.1s;
+}
+
+.stagger-2 {
+    transition-delay: 0.2s;
+}
+
+.stagger-3 {
+    transition-delay: 0.3s;
+}
+
+.stagger-4 {
+    transition-delay: 0.4s;
+}
+
+.stagger-5 {
+    transition-delay: 0.5s;
+}
+
+/* --- Keyframes --- */
+@keyframes typing {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+@keyframes blink-caret {
+
+    from,
+    to {
+        opacity: 0
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.4);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(216, 27, 96, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(216, 27, 96, 0);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.5;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatGentle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes fadeOutUp {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-50%, -150%) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .proposal-text {
+        font-size: 2rem;
+    }
+
+    .typewriter-text {
+        animation: none;
+        border: none;
+    }
+
+    /* Disable typewriter on small screens if buggy */
+    .typewriter-text::after {
+        display: none;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        padding: 0 2rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

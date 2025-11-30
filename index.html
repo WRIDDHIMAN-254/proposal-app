@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You...</title>
+    <meta name="description" content="I have something important to ask you.">
+    <meta name="theme-color" content="#fff0f5">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Background Music Control -->
+    <div class="music-control">
+        <button id="btn-music" class="btn-icon" aria-label="Toggle Music">🎵</button>
+        <audio id="bg-music" loop>
+            <source src="assets/music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Background Floating Hearts -->
+    <div class="bg-hearts" aria-hidden="true"></div>
+
+    <!-- Secret Mode Toggle -->
+    <div class="secret-toggle">
+        <label class="switch">
+            <input type="checkbox" id="toggle-nickname">
+            <span class="slider round"></span>
+        </label>
+        <span class="toggle-label">Secret Mode 🔐</span>
+    </div>
+
+    <main id="main-container" aria-live="polite">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="heart-icon" aria-hidden="true">❤️</div>
+            <h1 class="proposal-text" id="proposal-text">
+                <span class="typewriter-text">I can’t imagine a future without you. Will you be mine — forever?
+                    💍</span>
+            </h1>
+
+            <div class="buttons-container">
+                <button id="btn-yes" class="btn btn-yes">Yes 💍</button>
+                <button id="btn-maybe" class="btn btn-maybe">Maybe</button>
+                <button id="btn-no" class="btn btn-no">No</button>
+            </div>
+        </section>
+
+        <!-- Relationship Timeline -->
+        <section class="timeline hidden-scroll">
+            <h2>Our Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-icon">✨</div>
+                    <div class="timeline-content">
+                        <h3>The First Hello</h3>
+                        <p>The moment we first talked and I knew you were special.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">😊</div>
+                    <div class="timeline-content">
+                        <h3>That Smile</h3>
+                        <p>The day your smile completely ruined my ability to think straight.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🌟</div>
+                    <div class="timeline-content">
+                        <h3>The Realization</h3>
+                        <p>The moment I realized I never want to lose you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- "Why You" Cards -->
+        <section class="reasons hidden-scroll">
+            <h2>Why It's You</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <p>You understand me in a way no one else does.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">☀️</div>
+                    <p>Your smile fixes my worst days.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤫</div>
+                    <p>With you, even silence feels comfortable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini Relationship Contract -->
+        <section class="contract hidden-scroll">
+            <h2>Mini Relationship Contract (Fun Only 😄)</h2>
+            <ul class="contract-list">
+                <li>I promise to actually listen, not just wait for my turn to speak.</li>
+                <li>I promise random ‘I miss you’ texts for no reason.</li>
+                <li>I promise we’ll talk it out instead of silently drifting.</li>
+                <li>I promise to always be your biggest fan.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Overlays / Modals -->
+    <div id="modal-maybe" class="modal hidden" role="dialog" aria-labelledby="maybe-title" aria-modal="true">
+        <div class="modal-content">
+            <h2 id="maybe-title">It’s okay, take your time 😊</h2>
+            <p>No matter what you decide, your happiness matters.</p>
+            <button id="btn-close-maybe" class="btn-text">Close</button>
+        </div>
+    </div>
+
+    <div id="overlay-yes" class="overlay hidden" role="dialog" aria-labelledby="yes-title" aria-modal="true">
+        <div class="overlay-content">
+            <div class="big-heart">💖</div>
+            <h2 id="yes-title">She said YES! 🎉</h2>
+            <p class="success-message">Thank you for saying yes. I promise to choose you every single day, even when
+                life gets messy.</p>
+            <textarea id="reply-text" placeholder="Write a little note... (saved on your device)" rows="3"></textarea>
+            <button id="btn-save-reply" class="btn btn-primary">Save Note</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ by <span id="maker-name">Wriddhiman Banerjee</span></p>
+        <button id="btn-share" class="btn-share" aria-label="Share this page">
+            Share this moment 🔗
+        </button>
+    </footer>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
